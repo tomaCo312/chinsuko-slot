@@ -9,6 +9,7 @@ const jackpotCountEl = document.getElementById("jackpotCount");
 const firstJackpotEl = document.getElementById("firstJackpot");
 const lastJackpotEl = document.getElementById("lastJackpot");
 const message = document.getElementById("message");
+const shareButton = document.getElementById("shareButton");
 
 let totalSpins =
     Number(localStorage.getItem("totalSpins")) || 0;
@@ -24,6 +25,8 @@ let lastJackpot =
 
 let historyData =
     JSON.parse(localStorage.getItem("historyData")) || [];
+
+let latestWord = "";
 
 function updateStats() {
 
@@ -108,6 +111,7 @@ button.addEventListener("click", () => {
     totalSpins++;
 
     const word = result.join("");
+    latestWord = word;
 
     let hitCount = 0;
     let coloredWord = "";
@@ -191,5 +195,54 @@ button.addEventListener("click", () => {
 
     updateStats();
     renderHistory();
+
+});
+
+shareButton.addEventListener("click", async () => {
+
+    if (!latestWord) {
+        alert("先に回してください！");
+        return;
+    }
+
+    const slotText =
+        latestWord.split("").join("｜");
+
+    const title =
+        latestWord === answer
+            ? "🎉 ちんすこう達成！"
+            : `🍪 ${totalSpins}回目`;
+
+    const shareText =
+`${title}
+
+${slotText}
+
+ちんすこうスロット
+${location.href}
+
+#ちんすこうスロット`;
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: "ちんすこうスロット",
+                text: shareText
+            });
+
+        } catch (e) {
+            // キャンセル
+        }
+
+    } else {
+
+        await navigator.clipboard.writeText(
+            shareText
+        );
+
+        alert("共有文をコピーしました！");
+    }
 
 });
