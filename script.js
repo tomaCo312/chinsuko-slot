@@ -107,8 +107,7 @@ button.addEventListener("click", () => {
 
     totalSpins++;
 
-//    const word = result.join("");
-    const word = answer;
+    const word = result.join("");
 
     let hitCount = 0;
     let coloredWord = "";
