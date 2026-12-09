@@ -6,7 +6,8 @@ body{
 
 .slot-container{
     position:relative;
-    width:800px;
+    width:95%;
+    max-width:886px;
     margin:auto;
 }
 
@@ -18,18 +19,20 @@ body{
 .letters{
     position:absolute;
 
-    top:115px;
-    left:120px;
+    top:29%;
+    left:13%;
 
-    width:560px;
+    width:74%;
 
-    font-size:60px;
+    font-size:clamp(24px,5vw,48px);
     font-weight:bold;
     color:#2345b8;
 
-    letter-spacing:15px;
+    letter-spacing:10px;
 
     z-index:10;
+
+    text-align:center;
 }
 
 button{
